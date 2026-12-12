@@ -18,7 +18,7 @@
   clip.pause();clip.currentTime=0;
   const origin=props.find(p=>p.dataset.prop===area);
   if(origin)last=origin.querySelector('.enter');
-  const labels={research:'Research',software:'Software',robotics:'Robotics',camera:'Film & photos',profile:'About'};
+  const labels={research:'Research',software:'Software',robotics:'Robotics',camera:'Film & photos',profile:'About',honors:'Honors'};
   const topLink=$('#index-open');
   topLink.href=page==='work'?'#'+(current||'studio'):'#work';
   topLink.innerHTML=page==='work'?'Close index <b>×</b>':'Work index <b>+</b>';
@@ -35,7 +35,7 @@
   plates.forEach(p=>{p.hidden=p!==active});
   if(active){
    pages.replaceChildren(...peers.map(p=>{
-    const a=document.createElement('a');a.href='#'+p.id;a.textContent=p.dataset.title;mark(a,p===active);return a;
+    const a=document.createElement('a');a.href='#'+p.id;a.textContent=({posets:'Width-two',quantum:'Quantum',rna:'Microexons',orbit:'Orbital decay'})[p.id]||p.dataset.title;mark(a,p===active);return a;
    }));
    all('.shelf a').forEach(a=>mark(a,a.dataset.area===area));
    focus.scrollTop=0;focus.focus({preventScroll:true});
