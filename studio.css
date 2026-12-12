@@ -373,3 +373,8 @@ h3 em{color:#b53019}
 .live .identity a{pointer-events:auto}
 @media(max-width:850px) and (orientation:portrait),(max-width:680px){.live[data-mode=open] #focus:has(#pages:not([hidden])){padding-top:0}.live[data-mode=open] #pages:not([hidden]){position:sticky;top:51px;margin-top:51px;min-height:54px}.live[data-mode=open] .piece{flex-shrink:0}}
 
+
+.index-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+#work .index-heading h2{margin:0}
+#work .index-heading a{color:#ffc29d;font-weight:700}
+#work .index-heading a:hover{text-decoration:underline}
