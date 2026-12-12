@@ -8,7 +8,7 @@
  <title>Brandon Li</title>
  <link rel="icon" href="./mark.svg" type="image/svg+xml">
  <link rel="stylesheet" href="./fonts.css">
- <link rel="stylesheet" href="./home.css?v=modular-1">
+ <link rel="stylesheet" href="./home.css?v=robot-1">
 </head>
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
@@ -68,10 +68,10 @@
     <div class="links"><a href="https://github.com/brandonlign/quantum/blob/main/papers/sixteen/main.pdf">16-qubit proof ↗</a><a href="https://raw.githubusercontent.com/brandonlign/quantum/main/papers/sixteen/main.pdf#page=16">17-qubit construction ↗</a><a href="https://github.com/brandonlign/quantum">Code ↗</a></div>
    </article>
    <article id="spiky-dinos">
-    <a class="cover vex" href="https://www.vaughn.edu/wp-content/uploads/2022/06/Attachment-3-2022-VCJET-Journal.pdf#page=93" aria-label="See team 20196A’s Southern New York championship results">
-     <span aria-hidden="true">20196A</span>
-     <img src="./robotics.svg" width="320" height="280" loading="lazy" alt="Illustration of a competition robot.">
-    </a>
+    <button type="button" class="cover robot-cover" id="robot-open" aria-label="View 3D model of the Spiky Dinos robot" aria-haspopup="dialog" aria-controls="robot-view">
+     <img src="./20196a.webp" width="928" height="672" loading="lazy" alt="Competition robot with a high sloped lift and red 20196A team plate.">
+     <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2-9-5.2V7ZM12 22.2V12l9-5M3 7l9 5"/></svg>View 3D model</span>
+    </button>
     <h3><a href="https://www.vaughn.edu/wp-content/uploads/2022/06/Attachment-3-2022-VCJET-Journal.pdf#page=93">Spiky Dinos</a></h3>
     <p>I helped start VEX team 20196A and serve as head builder and driver. We qualified for the World Championship two years in a row.</p>
     <div class="links"><a href="https://www.vaughn.edu/wp-content/uploads/2022/06/Attachment-3-2022-VCJET-Journal.pdf#page=93">State results ↗</a><a href="https://roboworld.ai/events/RE-VRC-22-9726">Worlds roster ↗</a></div>
@@ -113,6 +113,34 @@
  function showPlaying(){play.textContent=audio.paused?'Play clip ▷':'Pause clip Ⅱ'}
  play.addEventListener('click',()=>{if(audio.paused)audio.play().catch(()=>{play.textContent='Audio unavailable'});else audio.pause()});
  audio.onplaying=audio.onpause=audio.onended=showPlaying;
+</script>
+<dialog id="robot-view" aria-labelledby="robot-title">
+ <div class="model-title"><strong id="robot-title">Spiky Dinos <span>· 20196A</span></strong><button type="button" aria-label="Close 3D model" autofocus>×</button></div>
+ <div class="model-stage">
+  <canvas tabindex="0" role="img" aria-label="Interactive 3D model of team 20196A’s competition robot" aria-describedby="robot-help"></canvas>
+  <div role="status">Loading model…</div>
+ </div>
+ <div class="model-actions">
+  <span id="robot-help">Drag or use the arrow keys to rotate.</span>
+  <div><button type="button" data-move="out" aria-label="Zoom out">−</button><button type="button" data-move="home">Reset view</button><button type="button" data-move="in" aria-label="Zoom in">+</button></div>
+ </div>
+</dialog>
+<script>
+ (()=>{
+  const open=document.getElementById('robot-open'),panel=document.getElementById('robot-view');
+  let loading=false;
+  open.onclick=()=>{
+   panel.showModal();
+   if(loading){panel.dispatchEvent(new Event('modelopen'));return}
+   loading=true;
+   const script=document.createElement('script');
+   script.src='./robot.js';
+   script.onerror=()=>{loading=false;panel.querySelector('[role=status]').textContent='Model unavailable. Close and reopen to retry.'};
+   document.head.append(script)
+  };
+  panel.querySelector('.model-title button').onclick=()=>panel.close();
+  panel.onclick=e=>{if(e.target===panel)panel.close()};
+ })();
 </script>
 </body>
 </html>
