@@ -378,3 +378,15 @@ h3 em{color:#b53019}
 #work .index-heading h2{margin:0}
 #work .index-heading a{color:#ffc29d;font-weight:700}
 #work .index-heading a:hover{text-decoration:underline}
+
+#youtiao .graphic{padding:2.4rem 0}
+#youtiao figure{margin:auto;width:100%;max-width:min(100%,76svh)}
+#youtiao figure>a{display:block}
+#youtiao img{filter:none;transform:none;max-height:none;box-shadow:0 7px 22px #061e334d}
+#youtiao figcaption{margin-top:.75rem;font-size:.95rem;line-height:1.4;color:#f6f3e6}
+@media(max-width:850px) and (orientation:portrait),(max-width:680px){
+ #youtiao .graphic{padding:1.15rem 0 0;width:100%}
+ #youtiao figure{max-width:min(100%,53svh)}
+ #youtiao figcaption{font-size:.88rem;margin-top:.55rem}
+ #youtiao .copy{width:100%;padding:1.2rem 0 1.3rem}
+}
