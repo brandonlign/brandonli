@@ -1,19 +1,5 @@
 (() => {
   'use strict';
-
-  // The illustration is an optional enhancement. The SVG works without it.
-  const motion = document.querySelector('#motion');
-  if (window.OrbitPlate) {
-    const syncButton = () => motion.setAttribute('aria-label', OrbitPlate.paused ? 'Play animation' : 'Pause animation');
-    motion.parentElement.hidden = false;
-    motion.addEventListener('click', () => {
-      OrbitPlate.setPaused(!OrbitPlate.paused);
-      syncButton();
-    });
-    syncButton();
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', syncButton);
-  }
-
   // Pauli rows from the 17-qubit certificate:
   // github.com/brandonlign/quantum/blob/main/codes/17-5-5/verification/generators.txt
   const generators = [
