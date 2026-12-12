@@ -105,3 +105,6 @@ footer{margin-top:4.5rem;padding:1rem 0 3rem}
  .section-head nav a{font-size:.8rem}
  h2{font-size:1.2rem}
 }
+.supplement a,.credit a{text-decoration:underline;text-decoration-thickness:1px}
+.supplement a:hover,.credit a:hover{text-decoration-thickness:2px}
+
