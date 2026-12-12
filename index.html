@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Brandon Li’s selected work in math, physics, and software. Explore quantum error correction, a counterexample in combinatorics, and Verbatim.">
+  <meta name="theme-color" content="#f6f4ea">
+  <title>Brandon Li · Research &amp; software</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <noscript><style>.quantum-study,.poset-study,.speech figcaption {display:none;} .spread:not(.night .spread){display:block;} .copy p{max-width:54ch;}</style></noscript>
+  <script src="./orbital-plate.js" defer></script>
+  <script src="./interactions.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">Skip to selected work</a>
+  <header class="container masthead">
+    <a class="brand" aria-label="Brandon Li, home" href="#top">
+      <img src="./mark.svg" alt="" width="47" height="43">
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/brandonlign">GitHub <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container cover" aria-labelledby="name">
+      <div class="cover-copy">
+        <p class="eyebrow fields">Math, physics &amp; software</p>
+        <h1 id="name">Brandon <em>Li</em></h1>
+        <p class="intro">I like questions I can take apart on paper and test with code. I’m especially fond of finding counterexamples.</p>
+        <a href="#work" class="underlink jump">Selected work <svg viewBox="0 0 24 27" width="17" height="21" fill="none" aria-hidden="true"><path d="M12 1v23M2 14l10 10 10-10" stroke="currentColor" stroke-width="2"/></svg></a>
+      </div>
+      <figure class="illustration">
+        <canvas id="orbital-plate" width="800" height="800" aria-hidden="true"></canvas>
+        <figcaption class="instrument" hidden>
+          <span>Drag to rotate</span>
+          <button id="motion" type="button" aria-label="Pause animation">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path class="pause" d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z"/>
+              <path class="play" d="M4 2l10 6-10 6z"/>
+            </svg>
+          </button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="work" aria-labelledby="selected-work">
+      <h2 class="sr-only" id="selected-work">Selected work</h2>
+      <nav class="container index" aria-label="Project index">
+        <a href="#quantum"><span>01</span> Quantum codes <svg viewBox="0 0 24 27" width="17" height="21" fill="none" aria-hidden="true"><path d="M12 1v23M2 14l10 10 10-10" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a href="#posets"><span>02</span> Width-two posets <svg viewBox="0 0 24 27" width="17" height="21" fill="none" aria-hidden="true"><path d="M12 1v23M2 14l10 10 10-10" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a href="#verbatim"><span>03</span> Verbatim <svg viewBox="0 0 24 27" width="17" height="21" fill="none" aria-hidden="true"><path d="M12 1v23M2 14l10 10 10-10" stroke="currentColor" stroke-width="2"/></svg></a>
+      </nav>
+      <article class="project inverse" id="quantum" aria-labelledby="quantum-title">
+        <div class="container spread">
+          <div class="copy">
+            <div class="eyebrow"><span>01</span> Quantum information</div>
+            <h3 id="quantum-title">Quantum <em>codes</em></h3>
+            <p>How few physical qubits can protect five logical qubits from errors on any two of them? For binary stabilizer codes, I ruled out 16 and built a code that uses 17.</p>
+            <p>The code uses 12 checks to locate errors without reading the information stored in the qubits. Which checks light up depends on where the bit flip happens.</p>
+            <div class="links">
+              <a class="underlink" aria-label="Paper on the 16-qubit bound" href="https://github.com/brandonlign/quantum/blob/main/papers/sixteen/main.pdf">Paper <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a class="underlink" href="https://github.com/brandonlign/quantum">Verification code <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+            </div>
+          </div>
+          <figure class="study quantum-study">
+            <div id="code-grid" class="matrix" aria-hidden="true"></div>
+            <figcaption>
+              <div class="qubit-controls interactive" hidden>
+                <label for="qubit">Qubit <span id="site">07</span></label>
+                <input type="range" id="qubit" min="1" max="17" value="7" step="1" aria-describedby="checks">
+                <output for="qubit" id="checks">12 checks</output>
+              </div>
+              <span class="hint interactive" hidden>Move the slider to put the error on a different qubit.</span>
+              <noscript>The code uses 12 checks on 17 qubits to tell errors apart.</noscript>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project" id="posets" aria-labelledby="posets-title">
+        <div class="container spread reverse">
+          <div class="copy">
+            <div class="eyebrow"><span>02</span> Combinatorics</div>
+            <h3 id="posets-title"><span>Width-two</span> <em>posets</em></h3>
+            <p>Take two ordered lists. Add just two comparisons between them. Could a polynomial that counts ways to label this arrangement have a negative coefficient?</p>
+            <p>Rayan A. Rahmani and I found a 43-element example that overturned a conjecture. Its linear coefficient is negative by less than a millionth. We went on to find infinitely many counterexamples.</p>
+            <div class="links">
+              <a class="underlink" aria-label="Paper on width-two posets" href="https://github.com/brandonlign/width-two/blob/main/paper/main.pdf">Paper <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a class="underlink" href="https://github.com/brandonlign/width-two">Exact checks <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+            </div>
+          </div>
+          <figure class="study poset-study">
+            <div id="chains" aria-hidden="true"></div>
+            <figcaption>
+              <div class="pair interactive" role="group" aria-label="Choose a counterexample" hidden>
+                <button type="button" aria-pressed="true" data-example="0">43 elements</button>
+                <button type="button" aria-pressed="false" data-example="1">61 elements</button>
+              </div>
+              <span class="hint" id="comparisons" aria-live="polite">Two chains of 22 and 21 elements. The extra comparisons are in red.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="project night" id="verbatim" aria-labelledby="verbatim-title">
+        <div class="container spread">
+          <div class="copy">
+            <div class="eyebrow"><span>03</span> Speech recognition</div>
+            <h3 id="verbatim-title"><em>Verbatim</em></h3>
+            <p>A speaker asks in Mandarin if you have any “favorite foods,” switching to English for the last two words. Whisper adds a “no” that wasn’t there.</p>
+            <p>My team built Verbatim to keep both languages in the transcript. I fine-tuned Whisper and built a system to flag likely mistakes. On 369 clips from two held-out speakers, the mixed error rate fell from 23.3% to 12.3%.</p>
+            <div class="links">
+              <a class="underlink" href="https://brandonlign.github.io/verbatim/">Try the demo <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+              <a class="underlink" href="https://github.com/brandonlign/verbatim">Source <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+            </div>
+          </div>
+          <figure class="study speech">
+            <div class="typeset">
+              <div class="sound-label"><span>Mandarin + English</span><span>2.89 s</span></div>
+              <svg viewBox="0 0 544 200" class="sound" fill="none" aria-hidden="true">
+                <path d="M2 98v4M6 97v6M10 98v4M14 97v6M18 96v8M22 90v20M26 90v20M30 94v12M34 96v8M38 97v6M42 97v6M46 42v116M50 22v156M54 18v164M58 11v178M62 13v174M66 15v170M70 8v184M74 4v192M78 3v194M82 13v174M86 23v154M90 17v166M94 22v156M98 25v150M102 37v126M106 34v132M110 38v124M114 39v122M118 50v100M122 48v104M126 44v112M130 50v100M134 77v46M138 68v64M142 88v24M146 92v16M150 94v12M154 95v10M158 95v10M162 94v12M166 96v8M170 96v8M174 96v8M178 96v8M182 95v10M186 96v8M190 96v8M194 96v8M198 95v10M202 96v8M206 96v8M210 96v8M214 97v6M218 96v8M222 93v14M226 92v16M230 87v26M234 27v146M238 17v166M242 34v132M246 48v104M250 48v104M254 49v102M258 50v100M262 48v104M266 47v106M270 45v110M274 44v112M278 41v118M282 34v132M286 47v106M290 67v66M294 60v80M298 63v74M302 74v52M306 83v34M310 50v100M314 53v94M318 53v94M322 49v102M326 58v84M330 59v82M334 68v64M338 62v76M342 61v78M346 63v74M350 64v72M354 61v78M358 56v88M362 76v48M366 67v66M370 80v40M374 85v30M378 86v28M382 84v32M386 82v36M390 84v32M394 90v20M398 54v92M402 42v116M406 38v124M410 43v114M414 45v110M418 52v96M422 59v82M426 57v86M430 51v98M434 40v120M438 28v144M442 31v138M446 22v156M450 35v130M454 45v110M458 52v96M462 67v66M466 82v36M470 84v32M474 84v32M478 86v28M482 84v32M486 83v34M490 83v34M494 86v28M498 90v20M502 53v94M506 59v82M510 56v88M514 61v78M518 78v44M522 86v28M526 95v10M530 95v10M534 80v40M538 80v40M542 82v36" stroke="currentColor" stroke-width="2.3"/>
+              </svg>
+              <blockquote aria-live="polite" id="transcript"><span lang="zh-Hans">那你有没有什么</span> <i>favorite food</i></blockquote>
+            </div>
+            <figcaption>
+              <div class="pair interactive" role="group" aria-label="Choose a speech model" hidden>
+                <button type="button" aria-pressed="false" data-model="plain">Whisper</button>
+                <button type="button" aria-pressed="true" data-model="mixed">Verbatim</button>
+              </div>
+              <span class="hint">Compare transcripts of the same <a href="https://github.com/brandonlign/verbatim/blob/main/demo/examples.json">ASCEND clip</a>.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <section id="about" class="container about" aria-labelledby="about-title">
+      <h2 id="about-title">About <em>me</em></h2>
+      <div>
+        <p>At Cooper Union, I modeled how geomagnetic storms shorten a satellite’s time in orbit. I wanted to know how much the answer depended on the satellite’s mass and the area it exposed to drag.</p>
+        <p>I also co-founded <a href="https://theoldllm.vercel.app/">TheOldLLM</a>, a chat app where you can switch AI models mid-conversation. I worked on the model integrations and accounts.</p>
+        <p>For a different kind of physics, here’s <a href="https://apps.aapt.org/PhotoContest2025/gallery.cfm?ID=19359">a photo I took of my grandfather frying youtiao</a>. In the same pot, one piece of dough is sinking while another has puffed up enough to float.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="container foot">
+    <a href="https://github.com/brandonlign">GitHub <svg class="north-east" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    <a class="back" href="#top">Back to top <svg viewBox="0 0 24 27" width="17" height="21" fill="none" aria-hidden="true"><path d="M12 1v23M2 14l10 10 10-10" stroke="currentColor" stroke-width="2"/></svg></a>
+  </footer>
+</body>
+</html>
