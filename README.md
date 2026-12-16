@@ -1,5 +1,7 @@
 # Brandon Li
 
+**[View the live portfolio](https://brandonlign.github.io/brandonli/)**
+
 Open index.html directly or serve this directory as a static site. No build or dependency install is needed. Update project descriptions, links and honors in index.html; the layout and illustrations are styled in home.css. The two older HTML entry points forward to the same portfolio and retain project fragments.
 
 ## Media
